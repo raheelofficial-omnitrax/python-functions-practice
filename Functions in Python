@@ -1,0 +1,154 @@
+"""
+Python Functions — Professional Practice
+=========================================
+
+Topics Covered:
+- Creating and calling functions
+- Function parameters
+- Return statements
+- Type hints
+- Docstrings
+- String formatting
+- Basic error handling
+- Reusable functions
+
+Author: Muhammad Raheel Babar
+Version: 1.0
+"""
+
+
+# ============================================================
+# Example 1 — Happy Birthday Function
+# ============================================================
+
+def happy_birthday(name: str, age: int) -> None:
+    """
+    Display a personalized birthday message.
+
+    Args:
+        name: The person's name.
+        age: The person's age.
+    """
+    print(f"🎂 Happy Birthday, {name}!")
+    print(f"🎉 You are {age} years old!")
+    print("🥳 Happy Birthday to you!")
+    print()
+
+
+# Function calls
+happy_birthday("Leonor", 21)
+happy_birthday("Raheel", 14)
+happy_birthday("Asad", 35)
+
+
+# ============================================================
+# Example 2 — Invoice Function
+# ============================================================
+
+def display_invoice(
+    username: str,
+    amount: float,
+    due_date: str
+) -> None:
+    """
+    Display an invoice for a customer.
+
+    Args:
+        username: Customer's name.
+        amount: Amount that needs to be paid.
+        due_date: Payment due date.
+    """
+    print("=" * 40)
+    print("              INVOICE")
+    print("=" * 40)
+    print(f"Customer : {username}")
+    print(f"Amount   : £{amount:.2f}")
+    print(f"Due Date : {due_date}")
+    print("=" * 40)
+    print()
+
+
+display_invoice("Leonor", 42.50, "01/01/2026")
+
+
+# ============================================================
+# Example 3 — Return Statements
+# ============================================================
+
+def add(x: float, y: float) -> float:
+    """Return the sum of two numbers."""
+    return x + y
+
+
+def subtract(x: float, y: float) -> float:
+    """Return the difference between two numbers."""
+    return x - y
+
+
+def multiply(x: float, y: float) -> float:
+    """Return the product of two numbers."""
+    return x * y
+
+
+def divide(x: float, y: float) -> float:
+    """
+    Return the quotient of two numbers.
+
+    Raises:
+        ValueError: If the second number is zero.
+    """
+    if y == 0:
+        raise ValueError("Cannot divide by zero.")
+
+    return x / y
+
+
+# Test mathematical functions
+print("MATHEMATICAL OPERATIONS")
+print("-" * 30)
+
+print(f"Addition       : {add(1, 2)}")
+print(f"Subtraction    : {subtract(1, 2)}")
+print(f"Multiplication : {multiply(1, 2)}")
+print(f"Division       : {divide(1, 2):.2f}")
+
+print()
+
+
+# ============================================================
+# Example 4 — Create Full Name
+# ============================================================
+
+def create_name(first_name: str, last_name: str) -> str:
+    """
+    Create a properly formatted full name.
+
+    Args:
+        first_name: Person's first name.
+        last_name: Person's last name.
+
+    Returns:
+        A properly formatted full name.
+    """
+    first = first_name.strip().capitalize()
+    last = last_name.strip().capitalize()
+
+    return f"{first} {last}"
+
+
+full_name = create_name("leonor", "ortiz")
+
+print("NAME GENERATOR")
+print("-" * 30)
+print(f"Full Name: {full_name}")
+
+
+# ============================================================
+# Program Complete
+# ============================================================
+
+print()
+print("=" * 40)
+print("✅ All function examples completed!")
+print("=" * 40)
+
